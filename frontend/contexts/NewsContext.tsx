@@ -4,7 +4,7 @@
  * News Context for global state management
  */
 
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef, ReactNode } from 'react';
 import { NewsArticle, NewsFilters } from '@/lib/types';
 import { fetchNews, updateNews as apiUpdateNews, exportArticlesToJSON } from '@/lib/api';
 
@@ -23,13 +23,16 @@ const NewsContext = createContext<NewsContextType | undefined>(undefined);
 
 export function NewsProvider({ children }: { children: ReactNode }) {
   const [articles, setArticles] = useState<NewsArticle[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true); // Start with loading=true for initial load
   const [error, setError] = useState<string | null>(null);
   const [filters, setFiltersState] = useState<NewsFilters>({
     days: 1,
     category: '',
     limit: 50,
   });
+  
+  // Track if initial load has happened
+  const hasInitiallyLoaded = useRef(false);
 
   const setFilters = useCallback((newFilters: Partial<NewsFilters>) => {
     setFiltersState(prev => ({ ...prev, ...newFilters }));
@@ -50,6 +53,14 @@ export function NewsProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     }
   }, [filters]);
+
+  // Auto-load news when the provider mounts
+  useEffect(() => {
+    if (!hasInitiallyLoaded.current) {
+      hasInitiallyLoaded.current = true;
+      loadNews();
+    }
+  }, [loadNews]);
 
   const updateNews = useCallback(async () => {
     setLoading(true);
@@ -102,4 +113,3 @@ export function useNews() {
   }
   return context;
 }
-

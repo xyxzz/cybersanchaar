@@ -152,4 +152,3 @@ class Config:
     def cache_retention_days(self) -> int:
         """Get cache retention period in days"""
         return self.config_data.get('schedule', {}).get('cache_retention_days', 7)
-

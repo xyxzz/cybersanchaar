@@ -4,20 +4,13 @@
  * Main page for the Cybersecurity News Application
  */
 
-import { useEffect } from 'react';
 import { useNews } from '@/contexts/NewsContext';
 import NewsArticle from '@/components/NewsArticle';
 import FilterControls from '@/components/FilterControls';
 import Statistics from '@/components/Statistics';
 
 export default function Home() {
-  const { articles, loading, error, loadNews } = useNews();
-
-  // Auto-load news on mount
-  useEffect(() => {
-    loadNews();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Only run once on mount
+  const { articles, loading, error } = useNews();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-600 via-purple-700 to-purple-900">
