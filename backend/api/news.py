@@ -44,6 +44,11 @@ async def get_news(
         # Load articles from cache
         articles = aggregator.load_cached_articles(days_back=days)
         
+        # If no articles found, auto-update from sources (first-time load)
+        if len(articles) == 0:
+            await aggregator.update_news()
+            articles = aggregator.load_cached_articles(days_back=days)
+        
         # Apply category filter
         if categories:
             articles = [a for a in articles if a.category in categories]

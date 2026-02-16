@@ -262,3 +262,32 @@ jinja2.exceptions.TemplateNotFound: index.html
 2025-12-27 14:55:11,223 - main - INFO - Request: GET /api/news
 2025-12-27 14:55:11,224 - main - INFO - Response: GET /api/news Status: 200 Duration: 0.001s
 2025-12-27 14:55:35,017 - main - INFO - Shutting down Cyber News App
+2026-02-16 22:35:17,236 - main - INFO - Starting Cyber News App v1.0.0
+2026-02-16 22:35:17,237 - main - INFO - API documentation available at /docs
+2026-02-16 22:35:17,237 - main - INFO - Cache directory: /home/antisocial/Projects/Cyber News/cache
+2026-02-16 22:35:17,237 - main - INFO - Logs directory: /home/antisocial/Projects/Cyber News/logs
+2026-02-16 22:36:47,561 - main - INFO - Request: GET /api/news
+2026-02-16 22:36:47,563 - main - INFO - Response: GET /api/news Status: 200 Duration: 0.002s
+2026-02-16 22:37:39,805 - main - INFO - Request: GET /api/news
+2026-02-16 22:37:39,806 - main - INFO - Response: GET /api/news Status: 200 Duration: 0.001s
+2026-02-16 22:37:56,320 - main - INFO - Request: GET /api/news
+2026-02-16 22:37:56,320 - main - INFO - Response: GET /api/news Status: 200 Duration: 0.001s
+2026-02-16 22:38:36,011 - main - INFO - Request: GET /api/news
+2026-02-16 22:38:36,011 - main - INFO - Response: GET /api/news Status: 200 Duration: 0.001s
+2026-02-16 22:38:44,034 - main - INFO - Request: POST /api/update
+2026-02-16 22:38:44,035 - core.news_aggregator - INFO - Starting news update process
+2026-02-16 22:38:44,035 - core.news_aggregator - INFO - Fetching RSS feed: Krebs on Security
+2026-02-16 22:38:44,035 - core.news_aggregator - INFO - Fetching RSS feed: The Hacker News
+2026-02-16 22:38:44,035 - core.news_aggregator - INFO - Fetching RSS feed: Dark Reading
+2026-02-16 22:38:44,035 - core.news_aggregator - INFO - Fetching RSS feed: Threatpost
+2026-02-16 22:38:44,036 - core.news_aggregator - INFO - Fetching RSS feed: SecurityWeek
+2026-02-16 22:38:44,036 - core.news_aggregator - INFO - Fetching RSS feed: BleepingComputer
+2026-02-16 22:38:44,036 - core.news_aggregator - INFO - Fetching RSS feed: SANS Internet Storm Center
+2026-02-16 22:38:44,036 - core.news_aggregator - INFO - Fetching RSS feed: US-CERT Alerts
+2026-02-16 22:38:46,084 - core.news_aggregator - INFO - Cached 67 articles to /home/antisocial/Projects/Cyber News/cache/articles_20260216.json
+2026-02-16 22:38:46,084 - core.news_aggregator - INFO - Successfully fetched 67 articles
+2026-02-16 22:38:46,085 - main - INFO - Response: POST /api/update Status: 200 Duration: 2.051s
+2026-02-16 22:38:52,948 - main - INFO - Request: GET /api/news
+2026-02-16 22:38:52,949 - main - INFO - Response: GET /api/news Status: 200 Duration: 0.001s
+2026-02-16 22:39:02,459 - main - INFO - Request: GET /api/news
+2026-02-16 22:39:02,461 - main - INFO - Response: GET /api/news Status: 200 Duration: 0.002s
