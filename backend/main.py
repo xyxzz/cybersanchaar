@@ -44,6 +44,8 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "http://localhost:3001",
         "http://127.0.0.1:3001",
+        "http://frontend:3000",  # Docker service name
+        "https://cybersanchaar.vartallap.in"  # Production domain
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -148,4 +150,3 @@ if __name__ == "__main__":
         reload=True,
         log_level=config.log_level.lower()
     )
-
